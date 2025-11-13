@@ -1,0 +1,49 @@
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "request": {
+        "identifier": "data.customer_dl_number",
+        "additionalParams": {
+          "dob": "data.customer_dob"
+        },
+        "#Y": "data.consent",
+        "#hear by declare my consent agreement for fetching my information via ZOOP API": "data.consent_text"
+      },
+      "response": {
+        "success": "internalProviderStatus",
+        "response_code": "internalProviderCode",
+        "response_message": "internalProviderMessage",
+        "result": {
+          "dl_number": "data.dlNumber",
+          "user_full_name": "data.fullName",
+          "user_dob": "data.dob",
+          "user_address": "data.address",
+          "expiry_date": "data.expiryDate",
+          "issued_date": "data.issueDate",
+          "state": "data.state",
+          "status": "data.status",
+          "father_or_husband": "data.fatherOrHusbandName",
+          "user_blood_group": "data.bloodGroup",
+          "non_transport_validity": "data.nonTransportValidity",
+          "transport_validity": "data.transportValidity",
+          "vehicle_category_details": "data.vehicleCategoryDetails"
+        }
+      }
+    }
+  },
+  {
+    "operation": "default",
+    "spec": {
+      "data": {
+        "consent": "Y",
+        "consent_text": "hear by declare my consent agreement for fetching my information via ZOOP API"
+      },
+      "mode": "sync"
+    }
+  },
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {}
+  }
+]

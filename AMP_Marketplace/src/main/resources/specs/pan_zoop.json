@@ -1,0 +1,26 @@
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "request": {
+        "identifier": "data.customer_pan_number",
+        "#sync": "mode",
+        "#Y": "data.consent",
+        "#hear by declare my consent agreement for fetching my information via ZOOP API": "data.consent_text"
+      },
+      "response": {
+        "success": "internalProviderStatus",
+        "response_code": "internalProviderCode",
+        "response_message": "internalProviderMessage",
+        "metadata": {
+          "reason_message": "data.reasonMessage"
+        },
+        "result": {
+          "pan_number": "data.panNumber",
+          "user_full_name": "data.name",
+          "user_dob": "data.dob"
+        }
+      }
+    }
+  }
+]

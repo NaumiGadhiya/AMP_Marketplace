@@ -1,0 +1,22 @@
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "request": {
+        "identifier": "pan_number",
+        "#Y": "consent"
+      },
+      "response": {
+        "status": "internalProviderStatus",
+        "data": {
+          "code": "internalProviderCode",
+          "message": "internalProviderMessage",
+          "pan_data": {
+            "document_type": "data.documentType",
+            "name": "data.name"
+          }
+        }
+      }
+    }
+  }
+]

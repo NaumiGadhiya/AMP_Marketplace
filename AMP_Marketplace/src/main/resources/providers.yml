@@ -1,0 +1,232 @@
+requestTypes:
+  - name: pan
+    providers:
+      - name: ongrid
+        baseUrl: https://api.gridlines.io
+        auth:
+          type: API-Key
+          apiKey: GXGsbqJzbAz3ziG2gTxGUUKn5y0ne3HB
+          headers:
+            X-API-Key: GXGsbqJzbAz3ziG2gTxGUUKn5y0ne3HB
+            X-Auth-Type: API-Key
+        endpoints:
+          fetch: /pan-api/fetch
+        priority: 0
+        transformationSpec: classpath:specs/pan_ongrid.json
+        successConditions:
+          statusField: internalProviderStatus
+          statusCode: '200' # '200' is a string in YAML
+          codeField: internalProviderCode
+          successCode: '1000' # '1000' is a string in YAML
+        postProcessing:
+          - type: ADD_IDENTIFIER
+            field: panNumber
+      - name: zoop
+        baseUrl: https://test.zoop.one/api/v1/in
+        auth:
+          type: API-Key
+          apiKey: YF0PB6A-9DS4KX5-GPS2E2M-SDDNGCD
+          headers:
+            api-key: YF0PB6A-9DS4KX5-GPS2E2M-SDDNGCD
+            app-id: '64ba23a9c5399a00284e6c91' # Ensure string for app-id if it contains non-numeric chars
+        endpoints:
+          fetch: /identity/pan/pro
+        priority: 2
+        transformationSpec: classpath:specs/pan_zoop.json
+        successConditions:
+          statusField: internalProviderStatus
+          statusCode: 'true' # 'true' as a string
+        postProcessing:
+          - type: ADD_IDENTIFIER
+            field: panNumber
+      - name: signzy
+        baseUrl: https://api-preproduction.signzy.app/api/v3
+        auth:
+          type: Bearer
+          apiKey: h12bUz1p8HQKci84f2DVNQ9N8KCUzUxB
+          headers:
+            Authorization: h12bUz1p8HQKci84f2DVNQ9N8KCUzUxB
+        endpoints:
+          fetch: /panextensive
+        priority: 1
+        transformationSpec: classpath:specs/pan_signzy.json
+        successConditions:
+          statusField: internalProviderStatus
+          statusCode: '200'
+          codeField: internalProviderCode
+          successCode: 'SIGNZY_SUCCESS'
+          postProcessing:
+          - type: ADD_IDENTIFIER
+            field: panNumber
+  - name: bank
+    providers:
+      - name: ongrid
+        baseUrl: https://api.gridlines.io
+        auth:
+          type: API-Key
+          apiKey: GXGsbqJzbAz3ziG2gTxGUUKn5y0ne3HB
+          headers:
+            X-API-Key: GXGsbqJzbAz3ziG2gTxGUUKn5y0ne3HB
+            X-Auth-Type: API-Key
+        endpoints:
+          fetch: /bank-api/verify
+        priority: 0
+        transformationSpec: classpath:specs/bank_ongrid.json
+        successConditions:
+          statusField: internalProviderStatus
+          statusCode: '200'
+          codeField: internalProviderCode
+          successCode: '1000'
+        postProcessing:
+          - type: ADD_IDENTIFIER
+            field: accountNumber
+          - type: ADD_ADDITIONAL_PARAM
+            paramName: ifsc
+            field: ifsc
+          - type: ADD_ADDITIONAL_PARAM
+            paramName: name
+            field: accountHolderName
+      - name: signzy
+        baseUrl: https://api-preproduction.signzy.app/api/v3
+        auth:
+          type: Bearer
+          apiKey: h12bUz1p8HQKci84f2DVNQ9N8KCUzUxB
+          headers:
+            Authorization: h12bUz1p8HQKci84f2DVNQ9N8KCUzUxB
+        endpoints:
+          fetch: /bankaccountverification/bankaccountverifications
+        priority: 1
+        transformationSpec: classpath:specs/bank_signzy.json
+        successConditions:
+          statusField: internalProviderStatus
+          statusCode: '200'
+          codeField: internalProviderCode
+          successCode: 'SIGNZY_SUCCESS'
+        postProcessing:
+          - type: ADD_IDENTIFIER
+            field: accountNumber
+          - type: ADD_ADDITIONAL_PARAM
+            paramName: ifsc
+            field: ifsc
+          - type: ADD_ADDITIONAL_PARAM
+            paramName: name
+            field: accountHolderName
+          - type: ADD_ADDITIONAL_PARAM
+            paramName: mobile
+            field: mobileNumber
+  - name: mca
+    providers:
+      - name: ongrid
+        baseUrl: https://api.gridlines.io
+        auth:
+          type: API-Key
+          apiKey: GXGsbqJzbAz3ziG2gTxGUUKn5y0ne3HB
+          headers:
+            X-API-Key: GXGsbqJzbAz3ziG2gTxGUUKn5y0ne3HB
+            X-Auth-Type: API-Key
+        endpoints:
+          fetch: /mca-api/fetch-company
+        priority: 1
+        transformationSpec: classpath:specs/mca_ongrid.json
+        successConditions:
+          statusField: internalProviderStatus
+          statusCode: '200'
+          codeField: internalProviderCode
+          successCode: '1000'
+        postProcessing:
+          - type: ADD_IDENTIFIER
+            field: company_id
+  - name: gstin
+    providers:
+      - name: ongrid
+        baseUrl: https://api.gridlines.io
+        auth:
+          type: API-Key
+          apiKey: GXGsbqJzbAz3ziG2gTxGUUKn5y0ne3HB
+          headers:
+            X-API-Key: GXGsbqJzbAz3ziG2gTxGUUKn5y0ne3HB
+            X-Auth-Type: API-Key
+        endpoints:
+          fetch: /gstin-api/fetch-detailed
+        priority: 0
+        transformationSpec: classpath:specs/gstin_ongrid.json
+        successConditions:
+          statusField: internalProviderStatus
+          statusCode: 'SUCCESS'
+          codeField: internalProviderCode
+          successCode: '1000'
+        postProcessing:
+          - type: ADD_IDENTIFIER
+            field: gstin
+          - type: FORMAT_DATE
+            field: date_of_registration
+            inputFormats:
+              - yyyy-MM-dd
+            outputFormat: ISO_LOCAL_DATE
+          - type: ADD_ADDITIONAL_PARAM
+            paramName: legalName
+            field: legal_name
+          - type: ADD_ADDITIONAL_PARAM
+            paramName: tradeName
+            field: trade_name
+          - type: ADD_ADDITIONAL_PARAM
+            paramName: status
+            field: status
+  - name: dl # New Request Type for Driving License
+    providers:
+      - name: zoop # Using the existing zoop provider
+        baseUrl: https://test.zoop.one/api/v1/in
+        auth:
+          type: API-Key
+          apiKey: YF0PB6A-9DS4KX5-GPS2E2M-SDDNGCD
+          headers:
+            api-key: YF0PB6A-9DS4KX5-GPS2E2M-SDDNGCD
+            app-id: '64ba23a9c5399a00284e6c91'
+        endpoints:
+          fetch: /identity/dl/advance # Specific endpoint for DL advance verification
+        priority: 0 # Highest priority for this provider for DL
+        transformationSpec: classpath:specs/dl_zoop.json # New JOLT spec for DL
+        successConditions:
+          statusField: internalProviderStatus
+          statusCode: 'true'
+        postProcessing:
+          - type: ADD_IDENTIFIER
+            field: dlNumber # Add the DL number from the original request
+          - type: ADD_ADDITIONAL_PARAM # Add DOB from additionalParams
+            paramName: dob
+            field: dob
+          - type: FORMAT_DATE
+            field: dob
+            inputFormats:
+              - dd-MM-yyyy
+            outputFormat: ISO_LOCAL_DATE
+          - type: FORMAT_DATE
+            field: expiryDate
+            inputFormats:
+              - dd-MM-yyyy
+            outputFormat: ISO_LOCAL_DATE
+          - type: FORMAT_DATE
+            field: issueDate
+            inputFormats:
+              - dd-MM-yyyy
+            outputFormat: ISO_LOCAL_DATE
+          - type: FORMAT_DATE
+            field: nonTransportValidity.from
+            inputFormats:
+              - dd-MM-yyyy
+            outputFormat: ISO_LOCAL_DATE
+          - type: FORMAT_DATE
+            field: nonTransportValidity.to
+            inputFormats:
+              - dd-MM-yyyy
+            outputFormat: ISO_LOCAL_DATE
+          - type: FORMAT_DATE
+            field: transportValidity.from
+            inputFormats:
+              - dd-MM-yyyy
+            outputFormat: ISO_LOCAL_DATE
+          - type: FORMAT_DATE
+            field: transportValidity.to
+            inputFormats:
+              - dd-MM-yyyy
+            outputFormat: ISO_LOCAL_DATE
