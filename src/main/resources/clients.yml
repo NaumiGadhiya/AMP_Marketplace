@@ -1,0 +1,28 @@
+clients:
+  - clientId: client1
+    apiKey: client1-api-key-12345
+    allowedRequestTypes:
+      - pan
+      - gstin
+      - bank
+      - dl
+      - mca
+    monthlyQuotas:
+      pan: 2
+      gstin: 10 # 10 GSTIN checks/month
+      bank: 20
+      dl: 50
+  - clientId: client2
+    apiKey: client2-api-key-abcde
+    allowedRequestTypes:
+      - pan
+      - gstin
+    monthlyQuotas:
+      pan: 50
+      gstin: 60
+  - clientId: client3
+    apiKey: client3-api-key-fghij
+    allowedRequestTypes:
+      - mca
+    monthlyQuotas:
+      mca: 10

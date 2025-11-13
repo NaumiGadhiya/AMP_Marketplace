@@ -1,0 +1,29 @@
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "request": {
+        "identifier": "account_number",
+        "#Y": "consent",
+        "additionalParams": {
+          "ifsc": "ifsc"
+        }
+      },
+      "response": {
+        "status": "internalProviderStatus",
+        "data": {
+          "code": "internalProviderCode",
+          "message": "internalProviderMessage",
+          "bank_account_data": {
+            "name": "data.accountHolderName",
+            "bank_name": "data.bankName",
+            "utr": "data.utr",
+            "city": "data.city",
+            "branch": "data.branch",
+            "micr": "data.micr"
+          }
+        }
+      }
+    }
+  }
+]

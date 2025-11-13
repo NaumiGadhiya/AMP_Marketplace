@@ -1,0 +1,57 @@
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "request": {
+        "identifier": "beneficiaryAccount",
+        "additionalParams": {
+          "ifsc": "beneficiaryIFSC",
+          "name": "beneficiaryName",
+          "mobile": "beneficiaryMobile"
+        }
+      },
+      "response": {
+        "error": {
+          "statusCode": "internalProviderStatus",
+          "message": "internalProviderMessage",
+          "name": "data.field",
+          "issue": "data.issue"
+        },
+        "result": {
+          "active": "internalProviderStatus",
+          "reason": "internalProviderMessage",
+          "nameMatch": "internalProviderCode",
+          "bankTransfer": {
+            "beneName": "data.accountHolderName",
+            "beneIFSC": "data.ifsc",
+            "bankRRN": "data.bankRRN",
+            "beneMobile": "data.mobileNumber"
+          },
+          "mobileMatch": "data.mobileMatch",
+          "signzyReferenceId": "data.signzyReferenceId",
+          "#200": "internalProviderStatus",
+          "#SIGNZY_SUCCESS": "internalProviderCode",
+          "#Bank verification successful.": "internalProviderMessage"
+        }
+      }
+    }
+  },
+  {
+    "operation": "default",
+    "spec": {
+      "internalProviderStatus": "200",
+      "internalProviderCode": "SIGNZY_SUCCESS",
+      "internalProviderMessage": "PAN verification successful.",
+      "data": {
+        "field": "validation_error"
+      }
+    }
+  },
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "internalProviderStatus": "=toString(@(1,internalProviderStatus))",
+      "internalProviderCode": "=toString(@(1,internalProviderCode))"
+    }
+  }
+]
